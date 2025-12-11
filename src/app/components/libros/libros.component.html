@@ -1,0 +1,115 @@
+<div class="library-page">
+  <header class="topbar">
+    <div class="top-right">
+      <div class="profile">Libreria</div>
+    </div>
+  </header>
+
+  <section class="content">
+    <!-- Formulario -->
+    <aside class="form-card">
+      <h2>Gestión de Libros</h2>
+
+      <form (ngSubmit)="guardar(form)" #form="ngForm" class="form-grid">
+
+        <!-- Título -->
+        <div class="form-control">
+          <input placeholder="Título"
+                 [(ngModel)]="modelo.titulo"
+                 name="titulo"
+                 required
+                 #titulo="ngModel" />
+          <small class="error" *ngIf="titulo.invalid && titulo.touched">El título es obligatorio</small>
+        </div>
+
+        <!-- Autor -->
+        <div class="form-control">
+          <input placeholder="Autor"
+                 [(ngModel)]="modelo.autor"
+                 name="autor"
+                 required
+                 #autor="ngModel" />
+          <small class="error" *ngIf="autor.invalid && autor.touched">El autor es obligatorio</small>
+        </div>
+
+        <!-- Editorial -->
+        <div class="form-control">
+          <input placeholder="Editorial"
+                 [(ngModel)]="modelo.editorial"
+                 name="editorial"
+                 required
+                 #editorial="ngModel" />
+          <small class="error" *ngIf="editorial.invalid && editorial.touched">La editorial es obligatoria</small>
+        </div>
+
+        <!-- Categoría -->
+        <div class="form-control">
+          <input placeholder="Categoría"
+                 [(ngModel)]="modelo.categoria"
+                 name="categoria"
+                 required
+                 #categoria="ngModel" />
+          <small class="error" *ngIf="categoria.invalid && categoria.touched">La categoría es obligatoria</small>
+        </div>
+
+        <!-- Páginas -->
+        <div class="form-control">
+          <input type="number"
+                 placeholder="Páginas"
+                 [(ngModel)]="modelo.paginas"
+                 name="paginas"
+                 required
+                 #paginas="ngModel" />
+          <small class="error" *ngIf="paginas.invalid && paginas.touched">Las páginas son obligatorias</small>
+        </div>
+
+        <button class="btn-primary"
+                type="submit"
+                [disabled]="form.invalid || (editMode && !hayCambios())">
+          {{ editMode ? 'Actualizar' : 'Guardar' }}
+        </button>
+
+        <button class="btn-ghost" type="button" (click)="reset()" *ngIf="editMode">
+          Cancelar
+        </button>
+
+      </form>
+    </aside>
+
+    <!-- Grid de tarjetas -->
+    <main class="grid-area">
+      <div class="grid-header">
+        <h2>Mis libros</h2>
+        <div class="controls">
+          <span class="count">{{ libros.length }} libros</span>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="book-card" *ngFor="let libro of libros; let i = index">
+          <div class="card-left">
+            <img [src]="getImageForIndex(i)" alt="Portada {{ libro.titulo }}" />
+          </div>
+
+          <div class="card-body">
+            <h3 class="book-title">{{ libro.titulo }}</h3>
+
+            <p class="meta">
+              <span class="author">{{ libro.autor }}</span> ·
+              <span class="editorial">{{ libro.editorial || 'Indefinida' }}</span>
+            </p>
+
+            <p class="descripcion">
+              Categoría: {{ libro.categoria || '—' }} · {{ libro.paginas }} páginas
+            </p>
+
+            <div class="card-actions">
+              <button class="btn-outline" (click)="editar(libro)">Editar</button>
+              <button class="btn-danger" (click)="eliminar(libro._id)">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </section>
+</div>
